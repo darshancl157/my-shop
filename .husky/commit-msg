@@ -1,0 +1,28 @@
+commit_msg=$(cat "$1")
+
+# Expected format: <Feature>: <Message>
+# Examples:
+#   Auth: Add login endpoint
+#   Products: Fix pagination bug
+#   Cart: Update quantity handler
+
+pattern='^[A-Z][a-zA-Z]+: .{1,}$'
+
+if ! echo "$commit_msg" | grep -qE "$pattern"; then
+  echo ""
+  echo "❌ Invalid commit message format."
+  echo ""
+  echo "   Expected : <Feature>: <Message>"
+  echo "   Examples : Auth: Add login endpoint"
+  echo "              Products: Fix pagination bug"
+  echo "              Cart: Update quantity handler"
+  echo ""
+  echo "   Rules:"
+  echo "     - Feature must start with a capital letter"
+  echo "     - Feature and message must be separated by ': '"
+  echo "     - Message must not be empty"
+  echo ""
+  echo "   Your message: \"$commit_msg\""
+  echo ""
+  exit 1
+fi
